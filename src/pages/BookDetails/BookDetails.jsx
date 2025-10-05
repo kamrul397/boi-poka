@@ -1,5 +1,8 @@
 import React from "react";
 import { useLoaderData, useParams } from "react-router";
+import { addToDB } from "../../Utilities/addToDB";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const BookDetails = () => {
   const { id } = useParams();
@@ -7,6 +10,10 @@ const BookDetails = () => {
   const data = useLoaderData();
   const singleBook = data.find((book) => book.bookId === bookID);
   console.log(singleBook);
+  const handleAddToReadList = (id) => {
+    console.log(id);
+    addToDB(id);
+  };
 
   return (
     <div
@@ -18,6 +25,15 @@ const BookDetails = () => {
         backgroundColor: "#f5f5f5",
       }}
     >
+      {/* Toast container must be included once */}
+      <ToastContainer
+        position="top-center" // or "bottom-right", "top-left", etc.
+        autoClose={3000} // closes automatically after 3s
+        hideProgressBar={false} // show/hide progress bar
+        newestOnTop={false}
+        closeOnClick
+        pauseOnHover
+      />
       {singleBook ? (
         <div
           style={{
@@ -66,6 +82,15 @@ const BookDetails = () => {
           >
             {singleBook.description}
           </p>
+          <div className="flex gap-4 mt-4">
+            <button className="btn btn-secondary">Add to whitelist</button>
+            <button
+              className="btn btn-accent"
+              onClick={() => handleAddToReadList(singleBook.bookId)}
+            >
+              Mark as read
+            </button>
+          </div>
         </div>
       ) : (
         <p style={{ fontSize: "1.5rem", color: "#333" }}>Book not found</p>
